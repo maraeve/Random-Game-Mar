@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Game</title>
+</head>
+
+<body>
+
+    <h1>🎮 Random Game</h1>
+
+    <input id="gameInput" type="text" placeholder="Scrivi un gioco">
+
+    <button onclick="addGame()">➕ Aggiungi</button>
+
+    <h2>Giochi:</h2>
+
+    <ul id="gameList"></ul>
+
+    <button onclick="randomGame()">🎲 Scegli un gioco</button>
+
+    <h2 id="result">?</h2>
+
+
+    <script>
+
+        const games = [
+            "Roblox",
+            "Minecraft",
+            "Fortnite"
+        ];
+
+
+        function showGames() {
+
+            const list = document.getElementById("gameList");
+
+            list.innerHTML = "";
+
+            games.forEach(function(game, index) {
+
+                const item = document.createElement("li");
+
+                item.textContent = game + " ";
+
+                const deleteButton = document.createElement("button");
+
+                deleteButton.textContent = "🗑️";
+
+                deleteButton.onclick = function() {
+                    games.splice(index, 1);
+                    showGames();
+                };
+
+                item.appendChild(deleteButton);
+
+                list.appendChild(item);
+
+            });
+        }
+
+
+        function addGame() {
+
+            const input = document.getElementById("gameInput");
+
+            const gameName = input.value.trim();
+
+            if (gameName === "") {
+                return;
+            }
+
+            games.push(gameName);
+
+            input.value = "";
+
+            showGames();
+        }
+
+
+        function randomGame() {
+
+            if (games.length === 0) {
+                document.getElementById("result").textContent = "Nessun gioco!";
+                return;
+            }
+
+            const randomIndex = Math.floor(Math.random() * games.length);
+
+            document.getElementById("result").textContent = games[randomIndex];
+        }
+
+
+        showGames();
+
+    </script>
+
+</body>
+</html>
