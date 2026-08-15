@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Random Game 🎮</title>
+    <title>Random Game</title>
 
     <style>
         * {
@@ -15,12 +15,10 @@
             margin: 0;
             min-height: 100vh;
 
-            font-family: Arial, sans-serif;
-
-            background:
-                radial-gradient(circle at top, #1e1b4b, #050505 55%);
-
+            background: #000;
             color: white;
+
+            font-family: Arial, sans-serif;
 
             display: flex;
             justify-content: center;
@@ -29,12 +27,349 @@
             padding: 20px;
         }
 
-        .app {
+        .container {
             width: 100%;
-            max-width: 520px;
+            max-width: 500px;
 
-            background: rgba(20, 20, 30, 0.92);
+            background: #151515;
 
+            padding: 30px;
+
+            border-radius: 20px;
+
+            text-align: center;
+
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.08);
+        }
+
+        h1 {
+            margin-top: 0;
+
+            font-size: 32px;
+        }
+
+        p {
+            color: #999;
+        }
+
+        .input-area {
+            display: flex;
+
+            gap: 10px;
+
+            margin-top: 25px;
+        }
+
+        input {
+            flex: 1;
+
+            padding: 13px;
+
+            border: 1px solid #333;
+
+            border-radius: 10px;
+
+            background: #222;
+
+            color: white;
+
+            font-size: 16px;
+
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #666;
+        }
+
+        button {
+            border: none;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            padding: 12px 16px;
+        }
+
+        .add {
+            background: #22c55e;
+
+            color: white;
+        }
+
+        .random {
+            width: 100%;
+
+            margin-top: 20px;
+
+            padding: 15px;
+
+            background: #6366f1;
+
+            color: white;
+
+            font-size: 17px;
+        }
+
+        .random:hover {
+            background: #4f46e5;
+        }
+
+        #result {
+            margin: 25px 0;
+
+            min-height: 35px;
+
+            font-size: 26px;
+        }
+
+        ul {
+            list-style: none;
+
+            padding: 0;
+
+            margin: 20px 0;
+        }
+
+        li {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            background: #222;
+
+            padding: 10px 12px;
+
+            margin-bottom: 8px;
+
+            border-radius: 10px;
+        }
+
+        .delete {
+            background: #ef4444;
+
+            color: white;
+
+            padding: 6px 9px;
+        }
+
+        .count {
+            color: #777;
+
+            font-size: 13px;
+
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎮 Random Game</h1>
+
+        <p>
+            Non sai a cosa giocare?
+            Lascia scegliere a me!
+        </p>
+
+
+        <div class="input-area">
+
+            <input
+                id="gameInput"
+                type="text"
+                placeholder="Nome del gioco..."
+            >
+
+            <button
+                class="add"
+                onclick="addGame()"
+            >
+                +
+            </button>
+
+        </div>
+
+
+        <ul id="gameList"></ul>
+
+
+        <button
+            class="random"
+            onclick="randomGame()"
+        >
+            🎲 SCEGLI UN GIOCO
+        </button>
+
+
+        <h2 id="result">?</h2>
+
+
+        <div
+            id="count"
+            class="count"
+        ></div>
+
+    </div>
+
+
+    <script>
+
+        let games = JSON.parse(
+            localStorage.getItem("games")
+        ) || [
+            "Roblox",
+            "Minecraft",
+            "Fortnite"
+        ];
+
+
+        function saveGames() {
+
+            localStorage.setItem(
+                "games",
+                JSON.stringify(games)
+            );
+
+        }
+
+
+        function showGames() {
+
+            const list =
+                document.getElementById("gameList");
+
+            list.innerHTML = "";
+
+
+            games.forEach(function(game, index) {
+
+                const item =
+                    document.createElement("li");
+
+
+                const name =
+                    document.createElement("span");
+
+                name.textContent = game;
+
+
+                const deleteButton =
+                    document.createElement("button");
+
+                deleteButton.textContent = "🗑️";
+
+                deleteButton.className = "delete";
+
+
+                deleteButton.onclick =
+                    function() {
+
+                        games.splice(index, 1);
+
+                        saveGames();
+
+                        showGames();
+
+                    };
+
+
+                item.appendChild(name);
+
+                item.appendChild(deleteButton);
+
+                list.appendChild(item);
+
+            });
+
+
+            document.getElementById("count").textContent =
+                games.length + " giochi";
+
+        }
+
+
+        function addGame() {
+
+            const input =
+                document.getElementById("gameInput");
+
+            const name =
+                input.value.trim();
+
+
+            if (name === "") {
+
+                return;
+
+            }
+
+
+            games.push(name);
+
+            saveGames();
+
+            input.value = "";
+
+            showGames();
+
+        }
+
+
+        function randomGame() {
+
+            if (games.length === 0) {
+
+                document.getElementById("result").textContent =
+                    "Nessun gioco!";
+
+                return;
+
+            }
+
+
+            const randomIndex =
+                Math.floor(
+                    Math.random() * games.length
+                );
+
+
+            document.getElementById("result").textContent =
+                "🎉 " + games[randomIndex];
+
+        }
+
+
+        document.getElementById("gameInput")
+            .addEventListener(
+                "keydown",
+                function(event) {
+
+                    if (event.key === "Enter") {
+
+                        addGame();
+
+                    }
+
+                }
+            );
+
+
+        showGames();
+
+    </script>
+
+</body>
+</html>
             border: 1px solid rgba(255, 255, 255, 0.1);
 
             border-radius: 24px;
