@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="it">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,180 +8,763 @@
     <title>Random Game 🎮</title>
 
     <style>
+
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
+        :root {
+            --bg: #09090f;
+            --card: rgba(20, 20, 32, 0.82);
+            --card-light: rgba(255, 255, 255, 0.055);
+            --border: rgba(255, 255, 255, 0.09);
+
+            --text: #ffffff;
+            --muted: #9898aa;
+
+            --primary: #6366f1;
+            --primary-hover: #7c7ff7;
+
+            --success: #22c55e;
+            --danger: #ef4444;
+
+            --radius: 18px;
+        }
+
+
         body {
-            margin: 0;
+
             min-height: 100vh;
 
-            font-family: Arial, sans-serif;
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Arial,
+                sans-serif;
 
-            background: black;
-            color: white;
+            color: var(--text);
+
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(99, 102, 241, 0.18),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 85% 80%,
+                    rgba(139, 92, 246, 0.14),
+                    transparent 30%
+                ),
+                var(--bg);
 
             display: flex;
             justify-content: center;
             align-items: center;
+
+            padding: 25px;
+
+            overflow-x: hidden;
         }
 
+
+        /* =========================
+           APP
+        ========================= */
+
         .app {
-            width: 90%;
-            max-width: 500px;
 
-            background: #1f2937;
+            width: 100%;
+            max-width: 540px;
 
-            padding: 30px;
-            border-radius: 20px;
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 26px;
+
+            padding: 32px;
+
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.45);
+
+            animation: appAppear 0.5s ease;
+        }
+
+
+        @keyframes appAppear {
+
+            from {
+                opacity: 0;
+                transform: translateY(15px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .header {
 
             text-align: center;
 
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            margin-bottom: 28px;
         }
 
-        h1 {
-            margin-top: 0;
-            font-size: 32px;
-        }
 
-        .subtitle {
-            color: #9ca3af;
-            margin-bottom: 25px;
-        }
+        .logo {
 
-        .input-area {
+            width: 64px;
+            height: 64px;
+
+            margin: 0 auto 16px;
+
             display: flex;
-            gap: 8px;
-        }
-
-        input {
-            flex: 1;
-
-            padding: 12px;
-
-            border: none;
-            border-radius: 10px;
-
-            font-size: 16px;
-        }
-
-        button {
-            border: none;
-            border-radius: 10px;
-
-            padding: 12px 16px;
-
-            font-size: 15px;
-            font-weight: bold;
-
-            cursor: pointer;
-        }
-
-        .add-button {
-            background: #22c55e;
-            color: white;
-        }
-
-        .random-button {
-            width: 100%;
-
-            margin-top: 20px;
-
-            padding: 16px;
-
-            background: #6366f1;
-            color: white;
-
-            font-size: 18px;
-        }
-
-        .random-button:hover {
-            background: #4f46e5;
-        }
-
-        #result {
-            min-height: 35px;
-
-            margin: 25px 0;
-
-            font-size: 26px;
-        }
-
-        ul {
-            padding: 0;
-            margin: 20px 0;
-
-            list-style: none;
-        }
-
-        li {
-            display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
 
-            background: #374151;
+            font-size: 30px;
 
-            padding: 10px 12px;
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6366f1,
+                    #8b5cf6
+                );
+
+            box-shadow:
+                0 12px 30px rgba(99, 102, 241, 0.35);
+        }
+
+
+        h1 {
+
+            font-size: 30px;
+
+            font-weight: 800;
+
+            letter-spacing: -0.7px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .subtitle {
+
+            color: var(--muted);
+
+            font-size: 15px;
+
+            line-height: 1.5;
+        }
+
+
+        /* =========================
+           INPUT
+        ========================= */
+
+        .input-area {
+
+            display: flex;
+
+            gap: 10px;
+
+            margin-bottom: 24px;
+        }
+
+
+        .input-wrapper {
+
+            position: relative;
+
+            flex: 1;
+        }
+
+
+        input {
+
+            width: 100%;
+
+            height: 50px;
+
+            padding: 0 16px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 14px;
+
+            outline: none;
+
+            background: rgba(255, 255, 255, 0.055);
+
+            color: white;
+
+            font-size: 15px;
+
+            transition:
+                border 0.2s,
+                background 0.2s,
+                box-shadow 0.2s;
+        }
+
+
+        input::placeholder {
+
+            color: #77778a;
+        }
+
+
+        input:focus {
+
+            border-color: rgba(99, 102, 241, 0.8);
+
+            background: rgba(255, 255, 255, 0.075);
+
+            box-shadow:
+                0 0 0 4px rgba(99, 102, 241, 0.12);
+        }
+
+
+        .add-button {
+
+            width: 50px;
+            height: 50px;
+
+            border: none;
+
+            border-radius: 14px;
+
+            background: var(--success);
+
+            color: white;
+
+            font-size: 24px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.15s,
+                filter 0.15s;
+        }
+
+
+        .add-button:hover {
+
+            filter: brightness(1.1);
+
+            transform: translateY(-2px);
+        }
+
+
+        .add-button:active {
+
+            transform: scale(0.95);
+        }
+
+
+        /* =========================
+           GAME LIST HEADER
+        ========================= */
+
+        .list-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 10px;
+        }
+
+
+        .list-title {
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            color: #aaaabb;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.8px;
+        }
+
+
+        .game-count {
+
+            font-size: 12px;
+
+            color: #77778a;
+
+            background: rgba(255, 255, 255, 0.05);
+
+            padding: 5px 9px;
+
+            border-radius: 20px;
+        }
+
+
+        /* =========================
+           GAME LIST
+        ========================= */
+
+        ul {
+
+            list-style: none;
+
+            max-height: 250px;
+
+            overflow-y: auto;
+
+            padding-right: 4px;
+
+            margin-bottom: 24px;
+        }
+
+
+        ul::-webkit-scrollbar {
+
+            width: 5px;
+        }
+
+
+        ul::-webkit-scrollbar-track {
+
+            background: transparent;
+        }
+
+
+        ul::-webkit-scrollbar-thumb {
+
+            background: rgba(255, 255, 255, 0.12);
+
+            border-radius: 20px;
+        }
+
+
+        li {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 12px;
+
+            padding: 12px 12px 12px 15px;
 
             margin-bottom: 8px;
 
-            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.055);
+
+            border-radius: 14px;
+
+            background: var(--card-light);
+
+            animation: gameAppear 0.2s ease;
+
+            transition:
+                background 0.2s,
+                transform 0.2s;
         }
+
+
+        li:hover {
+
+            background: rgba(255, 255, 255, 0.075);
+
+            transform: translateX(3px);
+        }
+
+
+        @keyframes gameAppear {
+
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        .game-name {
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+            white-space: nowrap;
+
+            font-size: 15px;
+
+            font-weight: 500;
+        }
+
 
         .delete-button {
-            background: #ef4444;
+
+            flex-shrink: 0;
+
+            width: 34px;
+            height: 34px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: rgba(239, 68, 68, 0.10);
+
+            color: #f87171;
+
+            cursor: pointer;
+
+            font-size: 15px;
+
+            transition:
+                background 0.2s,
+                transform 0.15s;
+        }
+
+
+        .delete-button:hover {
+
+            background: rgba(239, 68, 68, 0.2);
+
+            transform: scale(1.05);
+        }
+
+
+        /* =========================
+           RANDOM BUTTON
+        ========================= */
+
+        .random-button {
+
+            width: 100%;
+
+            height: 56px;
+
+            border: none;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6366f1,
+                    #7c3aed
+                );
+
             color: white;
 
-            padding: 6px 9px;
+            font-size: 16px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.3px;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 10px 25px rgba(99, 102, 241, 0.25);
+
+            transition:
+                transform 0.2s,
+                box-shadow 0.2s,
+                filter 0.2s;
         }
+
+
+        .random-button:hover {
+
+            transform: translateY(-2px);
+
+            filter: brightness(1.08);
+
+            box-shadow:
+                0 15px 30px rgba(99, 102, 241, 0.35);
+        }
+
+
+        .random-button:active {
+
+            transform: scale(0.98);
+        }
+
+
+        /* =========================
+           RESULT
+        ========================= */
+
+        .result-box {
+
+            margin-top: 20px;
+
+            min-height: 95px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            border-radius: 18px;
+
+            border: 1px solid rgba(99, 102, 241, 0.15);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(99, 102, 241, 0.08),
+                    rgba(139, 92, 246, 0.05)
+                );
+        }
+
+
+        .result-label {
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.2px;
+
+            color: #77778a;
+
+            margin-bottom: 7px;
+        }
+
+
+        #result {
+
+            font-size: 25px;
+
+            font-weight: 800;
+
+            letter-spacing: -0.4px;
+
+            text-align: center;
+
+            word-break: break-word;
+
+            padding: 0 15px;
+        }
+
+
+        .result-animate {
+
+            animation: resultPop 0.35s ease;
+        }
+
+
+        @keyframes resultPop {
+
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            70% {
+                transform: scale(1.06);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+
+        /* =========================
+           EMPTY STATE
+        ========================= */
+
+        .empty {
+
+            text-align: center;
+
+            padding: 20px 10px;
+
+            color: #77778a;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .app {
+
+                padding: 24px 20px;
+
+                border-radius: 22px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .logo {
+                width: 58px;
+                height: 58px;
+                font-size: 27px;
+            }
+        }
+
     </style>
 </head>
 
+
 <body>
 
-    <div class="app">
+    <main class="app">
 
-        <h1>🎮 Random Game</h1>
+        <!-- HEADER -->
 
-        <p class="subtitle">
-            Non sai a cosa giocare? Lascia scegliere a me!
-        </p>
+        <header class="header">
+
+            <div class="logo">
+                🎮
+            </div>
+
+            <h1>
+                Random Game
+            </h1>
+
+            <p class="subtitle">
+                Non sai a cosa giocare?<br>
+                Lascia scegliere a me.
+            </p>
+
+        </header>
+
+
+        <!-- INPUT -->
 
         <div class="input-area">
 
-            <input
-                id="gameInput"
-                type="text"
-                placeholder="Es. Minecraft"
-            >
+            <div class="input-wrapper">
 
-            <button class="add-button" onclick="addGame()">
+                <input
+                    id="gameInput"
+                    type="text"
+                    placeholder="Aggiungi un gioco..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+            <button
+                class="add-button"
+                onclick="addGame()"
+                aria-label="Aggiungi gioco"
+            >
                 +
             </button>
 
         </div>
 
+
+        <!-- LIST HEADER -->
+
+        <div class="list-header">
+
+            <span class="list-title">
+                I tuoi giochi
+            </span>
+
+            <span
+                id="gameCount"
+                class="game-count"
+            >
+                0 giochi
+            </span>
+
+        </div>
+
+
+        <!-- GAME LIST -->
+
         <ul id="gameList"></ul>
 
-        <button class="random-button" onclick="randomGame()">
-            🎲 SCEGLI UN GIOCO
+
+        <!-- RANDOM -->
+
+        <button
+            class="random-button"
+            onclick="randomGame()"
+        >
+            🎲 &nbsp; SCEGLI UN GIOCO
         </button>
 
-        <h2 id="result">?</h2>
 
-    </div>
+        <!-- RESULT -->
+
+        <div class="result-box">
+
+            <span class="result-label">
+                La tua scelta
+            </span>
+
+            <h2 id="result">
+                ?
+            </h2>
+
+        </div>
+
+    </main>
+
 
     <script>
 
-        let games = JSON.parse(
-            localStorage.getItem("games")
-        ) || [
-            "Roblox",
-            "Minecraft",
-            "Fortnite"
-        ];
+        let games =
+            JSON.parse(
+                localStorage.getItem("games")
+            ) || [
+                "Roblox",
+                "Minecraft",
+                "Fortnite"
+            ];
 
+
+        /* =========================
+           SAVE
+        ========================= */
 
         function saveGames() {
 
@@ -192,12 +776,43 @@
         }
 
 
+        /* =========================
+           SHOW GAMES
+        ========================= */
+
         function showGames() {
 
             const list =
                 document.getElementById("gameList");
 
+            const count =
+                document.getElementById("gameCount");
+
+
             list.innerHTML = "";
+
+
+            count.textContent =
+                games.length +
+                (games.length === 1
+                    ? " gioco"
+                    : " giochi");
+
+
+            if (games.length === 0) {
+
+                const empty =
+                    document.createElement("div");
+
+                empty.className = "empty";
+
+                empty.textContent =
+                    "Nessun gioco aggiunto.";
+
+                list.appendChild(empty);
+
+                return;
+            }
 
 
             games.forEach(function(game, index) {
@@ -209,27 +824,37 @@
                 const name =
                     document.createElement("span");
 
-                name.textContent = game;
+                name.className =
+                    "game-name";
+
+                name.textContent =
+                    game;
 
 
                 const deleteButton =
                     document.createElement("button");
 
-                deleteButton.textContent = "🗑️";
+                deleteButton.textContent =
+                    "🗑";
 
                 deleteButton.className =
                     "delete-button";
 
+                deleteButton.setAttribute(
+                    "aria-label",
+                    "Elimina " + game
+                );
 
-                deleteButton.onclick = function() {
 
-                    games.splice(index, 1);
+                deleteButton.onclick =
+                    function() {
 
-                    saveGames();
+                        games.splice(index, 1);
 
-                    showGames();
+                        saveGames();
 
-                };
+                        showGames();
+                    };
 
 
                 item.appendChild(name);
@@ -243,6 +868,10 @@
         }
 
 
+        /* =========================
+           ADD GAME
+        ========================= */
+
         function addGame() {
 
             const input =
@@ -255,8 +884,9 @@
 
             if (gameName === "") {
 
-                return;
+                input.focus();
 
+                return;
             }
 
 
@@ -268,8 +898,14 @@
 
             showGames();
 
+            input.focus();
+
         }
 
+
+        /* =========================
+           RANDOM GAME
+        ========================= */
 
         function randomGame() {
 
@@ -280,10 +916,9 @@
             if (games.length === 0) {
 
                 result.textContent =
-                    "Aggiungi almeno un gioco!";
+                    "Aggiungi un gioco!";
 
                 return;
-
             }
 
 
@@ -296,12 +931,50 @@
             result.textContent =
                 "🎉 " + games[randomIndex];
 
+
+            result.classList.remove(
+                "result-animate"
+            );
+
+
+            void result.offsetWidth;
+
+
+            result.classList.add(
+                "result-animate"
+            );
+
         }
 
+
+        /* =========================
+           ENTER KEY
+        ========================= */
+
+        document
+            .getElementById("gameInput")
+            .addEventListener(
+                "keydown",
+                function(event) {
+
+                    if (event.key === "Enter") {
+
+                        addGame();
+
+                    }
+
+                }
+            );
+
+
+        /* =========================
+           INITIALIZE
+        ========================= */
 
         showGames();
 
     </script>
 
 </body>
+
 </html>
