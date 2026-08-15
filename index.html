@@ -2,99 +2,311 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Random Game</title>
-            </head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-            <body>
+    <title>Random Game 🎮</title>
 
-                <h1>🎮 Random Game</h1>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-                    <input id="gameInput" type="text" placeholder="Scrivi un gioco">
+        body {
+            margin: 0;
+            min-height: 100vh;
 
-                        <button onclick="addGame()">➕ Aggiungi</button>
+            font-family: Arial, sans-serif;
 
-                            <h2>Giochi:</h2>
+            background: #111827;
+            color: white;
 
-                                <ul id="gameList"></ul>
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
-                                    <button onclick="randomGame()">🎲 Scegli un gioco</button>
+        .app {
+            width: 90%;
+            max-width: 500px;
 
-                                        <h2 id="result">?</h2>
+            background: #1f2937;
+
+            padding: 30px;
+            border-radius: 20px;
+
+            text-align: center;
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            color: #9ca3af;
+            margin-bottom: 25px;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 8px;
+        }
+
+        input {
+            flex: 1;
+
+            padding: 12px;
+
+            border: none;
+            border-radius: 10px;
+
+            font-size: 16px;
+        }
+
+        button {
+            border: none;
+            border-radius: 10px;
+
+            padding: 12px 16px;
+
+            font-size: 15px;
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .add-button {
+            background: #22c55e;
+            color: white;
+        }
+
+        .random-button {
+            width: 100%;
+
+            margin-top: 20px;
+
+            padding: 16px;
+
+            background: #6366f1;
+            color: white;
+
+            font-size: 18px;
+        }
+
+        .random-button:hover {
+            background: #4f46e5;
+        }
+
+        #result {
+            min-height: 35px;
+
+            margin: 25px 0;
+
+            font-size: 26px;
+        }
+
+        ul {
+            padding: 0;
+            margin: 20px 0;
+
+            list-style: none;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background: #374151;
+
+            padding: 10px 12px;
+
+            margin-bottom: 8px;
+
+            border-radius: 10px;
+        }
+
+        .delete-button {
+            background: #ef4444;
+            color: white;
+
+            padding: 6px 9px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <h1>🎮 Random Game</h1>
+
+        <p class="subtitle">
+            Non sai a cosa giocare? Lascia scegliere a me!
+        </p>
 
 
-                                            <script>
+        <div class="input-area">
 
-                                                    const games = [
-                                                                "Roblox",
-                                                                            "Minecraft",
-                                                                                        "Fortnite"
-                                                                                                ];
+            <input
+                id="gameInput"
+                type="text"
+                placeholder="Es. Minecraft"
+            >
 
+            <button class="add-button" onclick="addGame()">
+                +
+            </button>
 
-                                                                                                        function showGames() {
-
-                                                                                                                    const list = document.getElementById("gameList");
-
-                                                                                                                                list.innerHTML = "";
-
-                                                                                                                                            games.forEach(function(game, index) {
-
-                                                                                                                                                            const item = document.createElement("li");
-
-                                                                                                                                                                            item.textContent = game + " ";
-
-                                                                                                                                                                                            const deleteButton = document.createElement("button");
-
-                                                                                                                                                                                                            deleteButton.textContent = "🗑️";
-
-                                                                                                                                                                                                                            deleteButton.onclick = function() {
-                                                                                                                                                                                                                                                games.splice(index, 1);
-                                                                                                                                                                                                                                                                    showGames();
-                                                                                                                                                                                                                                                                                    };
-
-                                                                                                                                                                                                                                                                                                    item.appendChild(deleteButton);
-
-                                                                                                                                                                                                                                                                                                                    list.appendChild(item);
-
-                                                                                                                                                                                                                                                                                                                                });
-                                                                                                                                                                                                                                                                                                                                        }
+        </div>
 
 
-                                                                                                                                                                                                                                                                                                                                                function addGame() {
-
-                                                                                                                                                                                                                                                                                                                                                            const input = document.getElementById("gameInput");
-
-                                                                                                                                                                                                                                                                                                                                                                        const gameName = input.value.trim();
-
-                                                                                                                                                                                                                                                                                                                                                                                    if (gameName === "") {
-                                                                                                                                                                                                                                                                                                                                                                                                    return;
-                                                                                                                                                                                                                                                                                                                                                                                                                }
-
-                                                                                                                                                                                                                                                                                                                                                                                                                            games.push(gameName);
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                        input.value = "";
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                    showGames();
-                                                                                                                                                                                                                                                                                                                                                                                                                                                            }
+        <ul id="gameList"></ul>
 
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                    function randomGame() {
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                if (games.length === 0) {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                document.getElementById("result").textContent = "Nessun gioco!";
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                return;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            }
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        const randomIndex = Math.floor(Math.random() * games.length);
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    document.getElementById("result").textContent = games[randomIndex];
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            }
+        <button class="random-button" onclick="randomGame()">
+            🎲 SCEGLI UN GIOCO
+        </button>
 
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    showGames();
+        <h2 id="result">?</h2>
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        </script>
+    </div>
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        </body>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        </html>
+
+    <script>
+
+        let games = JSON.parse(
+            localStorage.getItem("games")
+        ) || [
+            "Roblox",
+            "Minecraft",
+            "Fortnite"
+        ];
+
+
+        function saveGames() {
+
+            localStorage.setItem(
+                "games",
+                JSON.stringify(games)
+            );
+
+        }
+
+
+        function showGames() {
+
+            const list =
+                document.getElementById("gameList");
+
+            list.innerHTML = "";
+
+
+            games.forEach(function(game, index) {
+
+                const item =
+                    document.createElement("li");
+
+
+                const name =
+                    document.createElement("span");
+
+                name.textContent = game;
+
+
+                const deleteButton =
+                    document.createElement("button");
+
+                deleteButton.textContent = "🗑️";
+
+                deleteButton.className =
+                    "delete-button";
+
+
+                deleteButton.onclick = function() {
+
+                    games.splice(index, 1);
+
+                    saveGames();
+
+                    showGames();
+
+                };
+
+
+                item.appendChild(name);
+
+                item.appendChild(deleteButton);
+
+                list.appendChild(item);
+
+            });
+
+        }
+
+
+        function addGame() {
+
+            const input =
+                document.getElementById("gameInput");
+
+
+            const gameName =
+                input.value.trim();
+
+
+            if (gameName === "") {
+
+                return;
+
+            }
+
+
+            games.push(gameName);
+
+            saveGames();
+
+            input.value = "";
+
+            showGames();
+
+        }
+
+
+        function randomGame() {
+
+            const result =
+                document.getElementById("result");
+
+
+            if (games.length === 0) {
+
+                result.textContent =
+                    "Aggiungi almeno un gioco!";
+
+                return;
+
+            }
+
+
+            const randomIndex =
+                Math.floor(
+                    Math.random() * games.length
+                );
+
+
+            result.textContent =
+                "🎉 " + games[randomIndex];
+
+        }
+
+
+        showGames();
+
+    </script>
+
+</body>
+</html>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           </html>
